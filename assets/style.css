@@ -1,0 +1,306 @@
+/* RESET & BASE */
+* {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    margin: 0;
+    background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+}
+
+/* LAYOUT */
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ===================== SIDEBAR ===================== */
+.sidebar {
+    width: 240px;
+    background: linear-gradient(180deg, #0f172a, #1e293b);
+    padding: 25px 20px;
+    color: white;
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100vh;
+    z-index: 1000;
+    overflow-y: auto; /* ✅ allow sidebar scroll */
+}
+
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 35px;
+    font-size: 22px;
+    letter-spacing: 1px;
+}
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #e5e7eb;
+    padding: 14px 16px;
+    text-decoration: none;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+.sidebar a:hover {
+    background: #334155;
+    transform: translateX(6px);
+    color: #ffffff;
+}
+
+/* BADGE */
+.badge {
+    background: #dc2626;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    margin-left: auto;
+}
+
+/* ===================== MAIN ===================== */
+.main {
+    margin-left: 240px;
+    padding: 40px;
+    flex: 1;
+}
+
+.main h2 {
+    margin-bottom: 25px;
+    color: #0f172a;
+}
+
+/* ===================== CARDS ===================== */
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+    max-width: 650px;
+}
+
+/* ===================== FORM ELEMENTS ===================== */
+input, select {
+    width: 100%;
+    padding: 14px;
+    margin-top: 14px;
+    border-radius: 10px;
+    border: 1px solid #cbd5f5;
+    font-size: 15px;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.2);
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 18px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    color: white;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(34,197,94,0.4);
+}
+
+/* ===================== TABLE ===================== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+th, td {
+    padding: 16px;
+    text-align: center;
+    font-size: 14px;
+}
+
+th {
+    background: linear-gradient(135deg, #1e293b, #334155);
+    color: white;
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+}
+
+tr {
+    transition: background 0.2s ease;
+}
+
+tr:hover {
+    background: #e2e8f0;
+}
+
+tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+/* ===================== STATUS LABELS ===================== */
+.expired {
+    color: #dc2626;
+    font-weight: bold;
+}
+
+.safe {
+    color: #16a34a;
+    font-weight: bold;
+}
+
+.near {
+    color: #f59e0b;
+    font-weight: bold;
+}
+
+/* ===================== RISK LABELS ===================== */
+.risk {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    color: white;
+}
+
+.risk.high { background: #dc2626; }
+.risk.medium { background: #f59e0b; }
+.risk.low { background: #16a34a; }
+
+/* ===================== ACTION LINKS ===================== */
+a {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* ===================== LEGEND ===================== */
+.legend {
+    margin-bottom: 20px;
+    display: flex;
+    gap: 20px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* ===================== NOTIFICATIONS (HIGH CONTRAST) ===================== */
+.notification-wrapper {
+    position: static;
+}
+
+.notification-dropdown {
+    display: none;
+    position: fixed;
+    left: 20px;
+    bottom: 80px;
+    width: 280px;
+    max-height: 300px;
+    overflow-y: auto;
+    background: #0f172a;               /* dark slate */
+    color: #f8fafc;
+    border-radius: 12px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.45);
+    z-index: 99999;
+}
+
+.notification-dropdown.show {
+    display: block;
+}
+
+.notification-dropdown a {
+    display: block;
+    padding: 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    font-size: 14px;
+    color: #e5e7eb;                    /* bright text */
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+.notification-dropdown a:hover {
+    background: rgba(255,255,255,0.08);
+    color: #ffffff;
+}
+
+.notification-dropdown a small {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    color: #94a3b8;                    /* muted date */
+}
+
+.notification-dropdown a:last-child {
+    border-bottom: none;
+}
+
+
+/* ===================== FILTER BAR ===================== */
+.filter-bar {
+    display: flex;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.filter-bar input,
+.filter-bar select {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.filter-bar button {
+    background: #4f46e5;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* ===================== EXPORT BUTTON ===================== */
+.export-btn {
+    display: inline-block;
+    margin-bottom: 15px;
+    padding: 10px 15px;
+    background: #2563eb;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+.export-btn:hover {
+    background: #1e40af;
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 900px) {
+    .sidebar { width: 200px; }
+    .main { margin-left: 200px; }
+}
+
+@media (max-width: 700px) {
+    .sidebar { display: none; }
+    .main { margin-left: 0; }
+}
